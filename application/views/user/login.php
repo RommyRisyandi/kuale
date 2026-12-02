@@ -1,172 +1,94 @@
 <!DOCTYPE html>
 <html>
 
-<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
-<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-<div class="container" id="container">
-<body class="col-xs-12">
-	
- <?php echo form_open('login/ceklogin') ?>
-<div class="col-xs-12 col-sm-12">
-        <div class="card card-container">
-            <img  src="<?php echo base_url(); ?>/asset/images/logo kuale.jpg" />
-            <h3>Login</h3>
-            <p id="profile-name" class="profile-name-card"></p>
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <title><?php echo $title; ?></title>
+    <!-- Favicon-->
+    <link rel="icon" href="<?php echo base_url(); ?>/asset/images/logokuale.ico">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&subset=latin,cyrillic-ext" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
+
+    <!-- Bootstrap Core Css -->
+    <link href="<?php echo base_url(); ?>/asset2/plugins/bootstrap/css/bootstrap.css" rel="stylesheet">
+
+    <!-- Waves Effect Css -->
+    <link href="<?php echo base_url(); ?>/asset2/plugins/node-waves/waves.css" rel="stylesheet" />
+
+    <!-- Animation Css -->
+    <link href="<?php echo base_url(); ?>/asset2/plugins/animate-css/animate.css" rel="stylesheet" />
+
+    <!-- Custom Css -->
+    <link href="<?php echo base_url(); ?>/asset2/css/style.css" rel="stylesheet">
+</head>
+
+<body class="login-page">
+    <div class="login-box">
+        <div class="logo">
+            <img src="<?php echo base_url(); ?>/asset/images/logo kuale.jpg" style="display: block; margin: auto;"/>
+            <br>
+            <a href="<?php echo site_url('user'); ?>"><small>Kuale Foodcourt Singkawang</small></a>
             
-                <span id="reauth-email" class="reauth-email"></span>
-                <input type="text" name="username" id="username" class="form-control" placeholder="Username" required autofocus>
-                <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
-                
-                <button class="btn btn-lg btn-primary btn-block btn-signin" type="submit" name="login" value="login">Masuk</button>
-            </form><!-- /form -->
-        </div><!-- /card-container -->
-    </div><!-- /container -->
-</div>
-</div>
+        </div>
+        <div class="card">
+            <div class="body">
+                <?php echo form_open('login/proseslogin') ?>
+                <form id="sign_in" method="POST">
+                    <div class="msg">Silahkan Login dulu!</div>
+                    <?php if(isset($pesan)){
+                    echo '<div class="alert alert-danger">';
+                    echo $pesan;
+                    echo '</div>';  
+                    } ?>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="material-icons">person</i>
+                        </span>
+                        <div class="form-line">
+                            <input type="text" class="form-control" name="username" id="username" placeholder="Username" required autofocus>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="material-icons">lock</i>
+                        </span>
+                        <div class="form-line">
+                            <input type="password" class="form-control" name="password" id="password" placeholder="Password" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-8 p-t-5">
+                            <input type="checkbox" name="rememberme" id="rememberme" class="filled-in chk-col-pink">
+                            <label for="rememberme">Remember Me</label>
+                        </div>
+                        <div class="col-xs-4">
+                            <button class="btn btn-block bg-green waves-effect" type="submit" name="login" value="login">LOG IN</button>
+                        </div>
+                    </div>
+                </form>
+                <?php echo form_close(); ?>
+            </div>
+        </div>
+    </div>
 
-<?php echo form_close() ?>
-<style type="text/css">
+    <!-- Jquery Core Js -->
+    <script src="<?php echo base_url(); ?>/asset2/plugins/jquery/jquery.min.js"></script>
 
+    <!-- Bootstrap Core Js -->
+    <script src="<?php echo base_url(); ?>/asset2/plugins/bootstrap/js/bootstrap.js"></script>
 
-.container {
-    font-family: cursive;
-}
-h3{
-	text-align: center;
-}
+    <!-- Waves Effect Plugin Js -->
+    <script src="<?php echo base_url(); ?>/asset2/plugins/node-waves/waves.js"></script>
 
-.card-container.card {
-    max-width: 350px;
-    padding: 40px 40px;
-}
+    <!-- Validation Plugin Js -->
+    <script src="<?php echo base_url(); ?>/asset2/plugins/jquery-validation/jquery.validate.js"></script>
 
-.btn {
-    font-weight: 700;
-    height: 36px;
-    -moz-user-select: none;
-    -webkit-user-select: none;
-    user-select: none;
-    cursor: default;
-}
+    <!-- Custom Js -->
+    <script src="<?php echo base_url(); ?>/asset2/js/admin.js"></script>
+    <script src="<?php echo base_url(); ?>/asset2/js/pages/examples/sign-in.js"></script>
+</body>
 
-.card {
-    background-color: #F7F7F7;
-    /* just in case there no content*/
-    padding: 20px 25px 30px;
-    margin: 0 auto 25px;
-    margin-top: 50px;
-    /* shadows and rounded borders */
-    -moz-border-radius: 2px;
-    -webkit-border-radius: 2px;
-    border-radius: 2px;
-    -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
-    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
-}
-
-.profile-img-card {
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 10px;
-    display: block;
-    -moz-border-radius: 50%;
-    -webkit-border-radius: 50%;
-    border-radius: 50%;
-}
-
-/*
- * Form styles
- */
-.profile-name-card {
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    margin: 10px 0 0;
-    min-height: 1em;
-}
-
-.reauth-email {
-    display: block;
-    color: #404040;
-    line-height: 2;
-    margin-bottom: 10px;
-    font-size: 14px;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-}
-
-.form-signin #inputEmail,
-.form-signin #inputPassword {
-    direction: ltr;
-    height: 44px;
-    font-size: 16px;
-}
-
-.form-signin input[type=email],
-.form-signin input[type=password],
-.form-signin input[type=text],
-.form-signin button {
-    width: 100%;
-    display: block;
-    margin-bottom: 10px;
-    z-index: 1;
-    position: relative;
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-}
-
-.form-signin .form-control:focus {
-    border-color: rgb(104, 145, 162);
-    outline: 0;
-    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgb(104, 145, 162);
-    box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgb(104, 145, 162);
-}
-
-.btn.btn-signin {
-    /*background-color: #4d90fe; */
-    background-color: rgb(104, 145, 162);
-    /* background-color: linear-gradient(rgb(104, 145, 162), rgb(12, 97, 33));*/
-    padding: 0px;
-    font-weight: 700;
-    font-size: 14px;
-    height: 36px;
-    -moz-border-radius: 3px;
-    -webkit-border-radius: 3px;
-    border-radius: 3px;
-    border: none;
-    -o-transition: all 0.218s;
-    -moz-transition: all 0.218s;
-    -webkit-transition: all 0.218s;
-    transition: all 0.218s;
-}
-
-.btn.btn-signin:hover,
-.btn.btn-signin:active,
-.btn.btn-signin:focus {
-    background-color: rgb(12, 97, 33);
-}
-
-.forgot-password {
-    color: rgb(104, 145, 162);
-}
-
-.forgot-password:hover,
-.forgot-password:active,
-.forgot-password:focus{
-    color: rgb(12, 97, 33);
-}
-body{
-background-image: url("<?php echo base_url(); ?>/asset/images/23.jpg");
-        background-attachment: fixed;
-    background-size:cover;
-background-position:center;
-overflow-y: auto;
-}
-</style>	
+</html>

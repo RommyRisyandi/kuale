@@ -13,9 +13,9 @@ class Kuale extends CI_Model {
 		return $query = $this->db->get($tabel);
 	}
 
-	public function update($tabel,$data,$where)
+	public function update($tabel,$where,$id)
 	{
-		return $query = $this->db->update($tabel, $data, $where);
+		return $query = $this->db->update($tabel, $where, $id);
 	}
 
 	public function delete($tabel,$where)
@@ -24,33 +24,41 @@ class Kuale extends CI_Model {
 	}
 	public function insert($tabel,$data)
 	{
-		
-		return $query = $this->db->insert($tabel, $data);
+		//if (!isset($data['tgl_pesan']))$data['tgl_pesan']=date("Y-m-d");
+		$query = $this->db->insert($tabel, $data);
+		return $query;
 	}
 
 	public function proseslogin($username,$password)
 	{
-		$this->db->where('username', $username);
-		$this->db->where('password', $password);
-		return $this->db->get('user')->row();
+		$this->db->select('username,password,level');
+		$this->db->from('user');
+		$this->db->where(array('username'=> $username,
+							   'password' => SHA1($password)));
+		$this->db->limit(1);
+
+		$query = $this->db->get();
+
+		if($query->num_rows()==1){
+			return $query->result();
+		}else{
+			return false;
+		}
 	}
-	public function getmenu()
+	
+	public function selectLimit($tabel,$data,$limit,$offset)
 	{
-		$sql = "SELECT id_menu, nama_pesanan, harga_satuan, jml_porsi, (harga_satuan * jml_porsi) as subtotal FROM tb_detail_pesanan ORDER BY id_detail_pesanan ";
-		return $this->db->query($sql);
+	return $query = $this->db->order_by('id', 'desc')->get_where($tabel, $data, $limit,$offset);	
 	}
-	public function getsum()
+	
+	public function get_by_role()
 	{
-		$this->db->select_sum('subtotal', 'total');
-		$this->db->from('tb_detail_pesanan');
-		return $this->db->get('')->row();
-	}
-	public function selesai($data)
-	{
-		$this->db->insert('tb_pesanan', $data);
-		$last_id = $this->db->query("select id_pesanan from tb_pesanan order by id_pesanan desc")->row_array();
-		$this->db->query("update tb_detail_pesanan set id_pesanan='".$last_id['id_pesanan']."' where status='0'");
-		$this->db->query("update tb_detail_pesanan set status='1' where status='0'");	
+		$this->db->select('tb_menu.*,tb_pesanan.id_menu As id_menu,COUNT(jml_porsi) as jml_porsi, tb_menu.nama_menu, tb_menu.harga');
+		$this->db->join('tb_pesanan','tb_menu.id_menu = tb_pesanan.id_menu');
+		$this->db->group_by('nama_menu');
+		$this->db->from('tb_menu');
+		$query = $this->db->get();
+		return $query->result();
 	}
 }
 

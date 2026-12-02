@@ -6,40 +6,45 @@ class User extends CI_Controller {
 	public function __construct()
 	{
 		parent::__construct();
+		$this->load->helper('url');
+		$this->load->helper('form');
 		$this->load->model('kuale');
 	}
 	
 	public function index()
 	{
+		$data['title'] = 'Kuale Foodcourt Singkawang';
 		$this->data['kuale'] = $this->db->get('tb_menu')->result_array();
-		$this->load->view('user/header');
+		$this->load->view('user/layout/header', $data);
 		$this->load->view('user/home',$this->data);
-		$this->load->view('user/footer');
+		$this->load->view('user/layout/footer');
 	}
 	public function about()
 	{
-		$this->load->view('user/header2');
+		$data['title'] = 'Profil | Kuale Foodcourt Singkawang';
+		$this->load->view('user/layout/header', $data);
 		$this->load->view('user/about');
-		$this->load->view('user/footer');
+		$this->load->view('user/layout/footer');
 	}
 	public function menu()
 	{
+		$data['title'] = 'Daftar Menu | Kuale Foodcourt Singkawang';
 		$this->data['kuale'] = $this->db->get('tb_menu')->result_array();
-		$this->load->view('user/header3');
+		$this->load->view('user/layout/header', $data);
 		$this->load->view('user/menu',$this->data);
-		$this->load->view('user/footer');
+		$this->load->view('user/layout/footer');
 	}
 	public function gallery()
 	{
-		$this->load->view('user/header4');
+		$data['title'] = 'Galeri | Kuale Foodcourt Singkawang';
+		$this->load->view('user/layout/header', $data);
 		$this->load->view('user/gallery');
-		$this->load->view('user/footer');
+		$this->load->view('user/layout/footer');
 	}
 	public function login()
 	{
-		$this->load->view('user/header5');
-		$this->load->view('user/login');
-		//$this->load->view('user/footer');
+		$data['title'] = "Login | Kuale Foodcourt Singkawang";
+		$this->load->view('user/login', $data);
 		
 	}
 

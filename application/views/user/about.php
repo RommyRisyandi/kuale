@@ -1,53 +1,28 @@
-<body>
-	<div class="main">
-  <header>
-    <div class="container_12">
-      <div class="grid_12">
-        <h1><a href="<?php echo site_url('user/index')?>"><img src="<?php echo base_url();?>/asset/images/logo kuale.jpg" style="width: 100%; height: 120%;" alt=""></a></h1>
-        <div class="menu_block">
-          <nav>
-            <ul class="sf-menu">
-              <li><a href="<?php echo site_url('user/index');?>">Beranda</a></li>
-              <li class="current"><a href="<?php echo site_url('user/about');?>">Profil</a>
-              </li>
-              <li><a href="<?php echo site_url('user/menu');?>">Menu Makanan & Minuman</a></li>
-              <li><a href="<?php echo site_url('user/gallery')?>">Galleri</a></li>
-              <li><a href="<?php echo site_url('user/login')?>">Login</a></li>
-            </ul>
-          </nav>
-          <div class="clear"></div>
-        </div>
-        <div class="clear"></div>
-      </div>
-    </div>
-  </header>
-  <div class="content">
-    <div class="container_12">
-      <div>
-        <h2>Profil Restoran</h2>
-        <img align=center src="<?php echo base_url();?>/asset/images/1.jpg" alt="" class="img_inner">
-        <p class="col1">Pasar Semi Modern Alianyang, Kota Singkawang di Jalan Alianyang diresmikan pemerintah Kota Singkawang, Kamis, 14 Desember 2017. </p>
-        <p text align=justify>Pemkot menyediakan tempat khusus Halal Food yang terletak di lantai dua pada bangunan pasar. Keberadaan Halal Food ini menambah temppat kuliner yang telah menjamur di Kota Singkawang, sehingga para kuliner ataupun orang dapat mengetahui tempat halal dengan mudah," Kata Kasir Halal Food, Fitri, Kamis (14 Desember 2017). Fitri mengapresiasi peresmian Pasar Semi Modern Alianyang. Peresmian ini juga berdampak pada terbukanya lapangan pekerjaan baru bagi para pencari kerja. "Jadi Teman-teman yang baru lulus wisuda, masih belum dapat pekerjaan bisa datang ke restoran ini," ungkapnya. <br></p>
-            <p>Ia berharap semoga pasar ke depannya dapat tertata lebih rapi dan menambah lebih banyak tempat kuliner di Kota Singkawang.</p>
-        <a href="http://pontianak.tribunnews.com/2017/12/14/pasar-semi-modern-alianyang-sediakan-halal-food">sumber : http://pontianak.tribunnews.com/2017/12/14/pasar-semi-modern-alianyang-sediakan-halal-food </a> </div>
-     
+<div id="about" class="section lb">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="message-box">                        
+                <h2>Selamat Datang di Kuale Foodcourt Singkawang.</h2>
+                <p> Restoran Kuale Foodcourt Singkawang merupakan perusahaan yang bergerak di bidang boga atau makanan. Ibu Istri Handayani sebagai pemilik dari Restoran ini yang telah gigih dan tekun sehingga Restoran ini dapat berdiri di lokasi Pasar Semi Modern Alianyang Singkawang. Sebelumnya Restoran ini Bernama Pujasera Halal Food yang menjadikan restoran ini sebagai pusat jajanan halal untuk kota Singkawang. Fasilitas yang dimiliki yaitu 10 meja untuk pelanggan yang terdiri dari 1 meja untuk 4-5 pelanggan, washtuffle, Dapur dan bagian kasir. </p>
+                <p>Sed vitae rutrum neque. Ut id erat sit amet libero bibendum aliquam. Donec ac egestas libero, 
+                  eu bibendum risus. Phasellus et congue justo.</p>
+                <ul>
+                  <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                  <li>Nullam ut massa id odio imperdiet consequat.</li>
+                  <li>Cras ullamcorper nisi eget condimentum aliquet. </li>
+                  <li>Cras id libero iaculis, sodales ligula vitae, egestas odio.</li>
+                  <li>Aenean congue ex et bibendum porta.</li>
+                </ul>
+                <a href="#" class="sim-btn hvr-radial-in"><span>Contact Us</span></a>
+            </div><!-- end messagebox -->
+        </div><!-- end col -->
 
-     
-      
-      <div class="clear"></div>
-      <div class="bottom_block">
-        <div class="grid_6">
-          <h3>Follow Us</h3>
-          <div class="socials"> <a href="https://www.facebook.com/pujasera.halalfood.7?ref=br_rs"></a> </div>
-     </div>
-     </div>
-      </div>
-      </div>
-      </div>
-      </div>    
-          <footer>
-  <div class="container_12">
-    <div class="grid_12"> Kuale Foodcourt Singkawang &copy; 2018 | <a>Privacy Policy</a> | Design by: Rommy Risyandi </div>
-    <div class="clear"></div>
-  </div>
-</footer>
+        <div class="col-md-6">
+            <div class="right-box-pro wow fadeIn">
+                <img src="<?php echo base_url();?>/asset/images/7.jpg" alt="" class="img-fluid img-rounded">
+            </div><!-- end media -->
+        </div><!-- end col -->
+      </div><!-- end row -->
+    </div><!-- end container -->
+  </div><!-- end section -->
